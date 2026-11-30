@@ -14,7 +14,7 @@ You do not need to be a programmer. Test the app, identify missing vocabulary, s
 
 Please open an issue with your idea, or fork the repository and submit a pull request. Start with [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## What works in v1.3
+## What works in v1.4
 
 - 40 communication boards, including a stable 42-tile core board.
 - 1,322 additional vocabulary positions (1,202 distinct added words and phrases).
@@ -54,7 +54,7 @@ node tests/smoke.mjs
 ## Project layout
 
 - `public/` — browser HTML, CSS, JavaScript, PWA manifest, icons and service worker.
-- `worker.mjs` — Cloudflare application source at the v1.3 snapshot (embedded archive routes excluded to avoid recursive packaging).
+- `worker.mjs` — Cloudflare application source at the v1.4 snapshot (embedded archive routes excluded to avoid recursive packaging).
 - `tests/` — lightweight static checks.
 - `CONTRIBUTING.md` — how to help.
 - `ROADMAP.md` — priorities and known gaps.
@@ -72,3 +72,9 @@ This is an early independent implementation, not a clinically validated replacem
 Source code: GNU Affero General Public License v3.0 only (AGPL-3.0-only). See [LICENSE](LICENSE). Emoji appearance and installed speech voices are provided by the user's operating system/browser and are not bundled proprietary assets. Contributions must use compatible licensing and respect third-party asset rights.
 
 **My voice. My words. My world.**
+
+## Noncommercial mission and research sandbox (v1.4)
+
+It's Me is operated with a noncommercial public-benefit mission: no paid AAC, ads, data sales, research participation fees or mandatory AI. We do not claim registered nonprofit or tax-exempt status. AGPL-3.0-only remains the code license and permits commercial use by downstream licensees.
+
+The [Language Research Lab](https://itsme.parkr.design/research) explores synthetic phrase-level communication, repetition, rhythm, color and context, with a transparent rule baseline and optional browser-provided AI ranking. It is a prototype, not clinical evidence, therapy, diagnosis, GLP classification or participant enrollment. No participant data, recordings, consent records or training data are collected. Real-data collection is disabled pending independent ethics/protocol review and applicable legal/privacy review. See [research safeguards](https://itsme.parkr.design/research-policy) and [RESEARCH_PROTOCOL.md](RESEARCH_PROTOCOL.md). We welcome co-design, code, and synthetic-example contributions; never publish real communication or clinical records in issues.

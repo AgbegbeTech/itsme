@@ -1,0 +1,74 @@
+# It's Me ✳ — Every voice deserves to be heard
+
+**Free, community-built augmentative and alternative communication (AAC).**
+
+[Try the app](https://itsme.parkr.design/) · [Contribute](CONTRIBUTING.md) · [Roadmap](ROADMAP.md)
+
+It's Me is an independent, installable progressive web app for people who cannot reliably rely on spoken language. Communication is about more than requesting things: it includes refusing, choosing, joking, storytelling, relationships, identity, learning and self-advocacy.
+
+## We need your help
+
+We are inviting AAC users, nonspeaking and speaking autistic people, disabled people, families, speech-language pathologists, educators, accessibility specialists, illustrators, translators and software developers to help shape this project.
+
+You do not need to be a programmer. Test the app, identify missing vocabulary, suggest clearer symbols, report accessibility barriers, improve documentation, or contribute code. AAC users should lead decisions about their own communication.
+
+Please open an issue with your idea, or fork the repository and submit a pull request. Start with [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## What works in v1.3
+
+- 40 communication boards, including a stable 42-tile core board.
+- 1,322 additional vocabulary positions (1,202 distinct added words and phrases).
+- Vocabulary search, topic filtering, sentence construction and free typing.
+- Device speech synthesis, preferred voices, favorites, speed, pitch and volume.
+- Light, dark, system and high-contrast modes.
+- 96 personal vocabulary positions, local photos, emoji suggestions, letter-badge fallback and a custom pictogram drawing canvas.
+- Adjustable board density, timed visual scanning with Space/Enter selection, and local backup/restore.
+- Installable PWA and service-worker caching.
+
+Basic communication requires no account, subscription, AI API or cloud vocabulary storage. Optional online voices may transmit text to the device voice provider; they are disabled by default. Browser storage can be erased: regularly export backups. Offline speech depends on the device's installed voices.
+
+## Optional communication companion
+
+The local PIN is an optional device-only convenience gate, not cloud identity or a secure vault. The companion uses fixed intent-based phrases and never auto-speaks. Supported browsers may optionally rank generic phrase suggestions using a device language model; no private message is sent. All AAC boards, safety shortcuts and the phrase guide work without a cloud AI service. The gentle attention chime is local only. Public sharing uses standard social metadata and no advertising pixels.
+
+## Install on a phone
+
+Open https://itsme.parkr.design/ in Safari on iPhone/iPad, choose Share → Add to Home Screen, then launch the app. On Android, use Chrome's Install app / Add to Home screen option. Test speech and the installed app in airplane mode before relying on it.
+
+## Run locally
+
+Requirements: Python 3 and a modern browser. No package installation or API key required.
+
+```bash
+python3 -m http.server 4173 --directory public
+```
+
+Open http://localhost:4173/. Service workers work on localhost or HTTPS.
+
+Run the source checks with Node.js 20+:
+
+```bash
+node tests/smoke.mjs
+```
+
+## Project layout
+
+- `public/` — browser HTML, CSS, JavaScript, PWA manifest, icons and service worker.
+- `worker.mjs` — Cloudflare application source at the v1.3 snapshot (embedded archive routes excluded to avoid recursive packaging).
+- `tests/` — lightweight static checks.
+- `CONTRIBUTING.md` — how to help.
+- `ROADMAP.md` — priorities and known gaps.
+
+The deployed Worker embeds the browser assets. When changing public files, keep the deployment bundle in sync; this snapshot does not include an automated Worker build/deploy pipeline.
+
+## Principles
+
+Presume competence. Respect refusal, consent, privacy, and individual language preferences. Never rearrange an established board unexpectedly. Do not gate communication behind AI, accounts or payment. Do not publish personal photos, communication histories, or children's identifying information in issues or pull requests.
+
+This is an early independent implementation, not a clinically validated replacement for an individualized AAC system. Keep established communication supports available. Full pictographic coverage, physical-device testing, advanced access methods, and broader language support remain priorities. This project is not affiliated with TouchChat or its vendors.
+
+## License
+
+Source code: GNU Affero General Public License v3.0 only (AGPL-3.0-only). See [LICENSE](LICENSE). Emoji appearance and installed speech voices are provided by the user's operating system/browser and are not bundled proprietary assets. Contributions must use compatible licensing and respect third-party asset rights.
+
+**My voice. My words. My world.**

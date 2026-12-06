@@ -9,3 +9,6 @@ jobs:
         with:
           node-version: '22'
       - run: node tests/smoke.mjs
+
+      - run: node tests/sovereign.mjs
+      - run: node tests/release-v2.mjs

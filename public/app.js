@@ -180,7 +180,7 @@ function editPersonalPhrase(current,onSave){
  const cue=field(p,'Picture search words (optional)','text',current?.cue||'');cue.maxLength=100;
  let photo=current?.photo||'',attribution=current?.attribution||null;
  const preview=el('div','symbol-preview');p.append(preview);
- function draw(){preview.replaceChildren();if(photo){const im=el('img');im.src=photo;im.alt='Selected picture';preview.append(im);if(attribution)preview.append(el('small','',attribution.author+' · '+attribution.license))}preview.append(el('strong','',text.value||'My phrase'))}
+ function draw(){preview.replaceChildren();if(photo){const im=el('img');im.src=photo;im.alt='Selected picture';preview.append(im);if(attribution){preview.append(el('small','',attribution.author+' · '+attribution.license));for(const [label,url] of [['Picture source',attribution.sourceURL],['License',attribution.licenseURL]]){if(typeof url==='string'&&/^https?:\/\//i.test(url)){const a=el('a','',label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';preview.append(a)}}}}preview.append(el('strong','',text.value||'My phrase'))}
  text.addEventListener('input',draw);draw();
  const picker=el('details','world-panel');picker.append(el('summary','','Choose a picture from the visual library'));p.append(picker);
  unifiedPicturePicker(picker,cue,(image,source)=>{photo=image;attribution=source;draw()});

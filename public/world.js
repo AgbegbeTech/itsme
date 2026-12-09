@@ -76,7 +76,64 @@ function mount(host,api){
  button(box,'Download creations backup',()=>{try{download(broken?localStorage.getItem(KEY)||'':JSON.stringify(data,null,2),'itsme-creations.json')}catch{api.toast('Could not export creations')}});
  const f=field(box,'Restore creations backup','file');f.accept='.json,application/json';f.onchange=async()=>{try{if(!f.files?.[0]||f.files[0].size>3000000)throw Error();const next=validate(JSON.parse(await f.files[0].text()));if(!confirm('Replace photo scenes and stories with this backup?'))return;const prior=broken;broken=false;if(save(next)){photoIndex=storyIndex=0;editing=false;draft=null;render()}else broken=prior}catch{api.toast('Invalid creations backup')}};
  button(box,'Delete all photo scenes and stories',()=>{if(!confirm('Delete all My Life photos and My Stories data? Classic Board is unchanged.'))return;try{localStorage.removeItem(KEY);data=empty();broken=false;photoIndex=storyIndex=0;editing=false;draft=null;render()}catch{api.toast('Could not delete local creations')}});p.append(box)}
- function render(){host.replaceChildren();if(broken){note(host,'Saved creations could not be read. Export the raw backup or reset below.');backup(host);quick(host);return}if(mode==='world')world(host);else if(mode==='life')life(host);else stories(host);backup(host)}
+
+ // My Phrases is an independent, fixed-position, local-only collection.
+ const PHRASE_KEY='itsme.phrases.v1', PAGE=6, SLOT_COUNT=24;
+ const starters=[
+  ['No, thank you.','no'],['Please stop.','stop'],['I need more time.','wait'],
+  ['I want to tell you something.','talk'],['Let’s do that again.','again'],['I need help.','help'],
+  ['I need a little space.','space'],['Stay with me.','together'],['Something feels different.','different'],
+  ['I changed my mind.','change'],['I want to share something.','share'],['That is not what I meant.','no']
+ ];
+ const freshPhrases=()=>({version:1,slots:Array.from({length:SLOT_COUNT},(_,i)=>starters[i]?{text:starters[i][0],cue:starters[i][1],photo:'',attribution:null}:null)});
+ function validatePhrases(value){
+  if(!value||value.version!==1||!Array.isArray(value.slots)||value.slots.length!==SLOT_COUNT)throw Error('Invalid phrase backup');
+  return {version:1,slots:value.slots.map(s=>{
+   if(s===null)return null;
+   if(!s||typeof s.text!=='string'||!s.text.trim()||s.text.length>100||typeof s.cue!=='string'||s.cue.length>100)throw Error('Invalid phrase');
+   const photo=s.photo||'';
+   if(photo&&!api.safePhoto(photo))throw Error('Invalid phrase picture');
+   const attribution=photo?api.sourceForBackup(s.attribution):null;
+   if(photo&&!attribution)throw Error('Invalid picture attribution');
+   return {text:s.text.trim(),cue:s.cue.trim(),photo,attribution};
+  })};
+ }
+ let phraseData=freshPhrases(),phraseBroken=false,phrasePage=0;
+ try{const raw=localStorage.getItem(PHRASE_KEY);if(raw)phraseData=validatePhrases(JSON.parse(raw))}catch{phraseBroken=true}
+ function savePhrases(next){
+  try{const clean=validatePhrases(next);localStorage.setItem(PHRASE_KEY,JSON.stringify(clean));phraseData=clean;phraseBroken=false;return true}
+  catch{api.toast('Could not save phrases. Existing phrases were not changed. Check device storage or picture size.');return false}
+ }
+ function myPhrases(p){
+  heading(p,'MY OWN EXPRESSIONS','My Phrases','Use familiar expressions exactly as you want to say them.');
+  if(!phraseBroken){
+   const pages=el('div','world-tabs');
+   for(let i=0;i<SLOT_COUNT/PAGE;i++){const b=button(pages,'Page '+(i+1),()=>{phrasePage=i;render()});b.setAttribute('aria-pressed',String(phrasePage===i))}
+   p.append(pages);
+   const grid=el('div','world-list');grid.setAttribute('aria-label','Fixed personal phrase positions');
+   for(let i=phrasePage*PAGE;i<(phrasePage+1)*PAGE;i++){
+    const s=phraseData.slots[i];
+    if(!s){const b=button(grid,'Empty phrase '+(i+1),()=>{},'world-card');b.disabled=true;continue}
+    const b=button(grid,'',()=>api.addPhrase(s),'world-card');
+    const d=api.resolve(s.cue||s.text);api.picture(b,s.photo?{...d,photo:s.photo}:d);
+    b.append(el('span','',s.text));b.setAttribute('aria-label',s.text);
+   }
+   p.append(grid);quick(p);note(p,'Choose a phrase to add it to your message. Tap Speak when ready. Your words stay in their chosen places.');
+   const edit=el('details','world-panel');edit.append(el('summary','','Personalize this page'));p.append(edit);
+   note(edit,'Change a slot only when you choose. Empty slots stay empty; nothing automatically moves.');
+   for(let i=phrasePage*PAGE;i<(phrasePage+1)*PAGE;i++){
+    const s=phraseData.slots[i];button(edit,(i+1)+'. '+(s?s.text:'Add a phrase'),()=>api.editPhrase(s,(next)=>{
+     const slots=phraseData.slots.slice();slots[i]=next;
+     if(savePhrases({version:1,slots})){render();return true}return false;
+    }));
+   }
+  }else note(p,'Saved phrases could not be read. Export a raw backup or restore a valid backup. The Classic Board remains available.');
+  const backup=el('details','world-panel');backup.append(el('summary','','Phrase backup and privacy'));p.append(backup);
+  note(backup,'Phrases and selected pictures are saved on this device. This is a separate backup from Classic Board and My Life.');
+  button(backup,'Download phrase backup',()=>{try{download(phraseBroken?localStorage.getItem(PHRASE_KEY)||'':JSON.stringify(phraseData,null,2),'itsme-phrases.json')}catch{api.toast('Could not export phrases')}});
+  const f=field(backup,'Restore phrase backup','file');f.accept='.json,application/json';f.onchange=async()=>{try{if(!f.files?.[0]||f.files[0].size>8000000)throw Error();const next=validatePhrases(JSON.parse(await f.files[0].text()));if(confirm('Replace all personal phrase slots with this backup?')&&savePhrases(next)){phrasePage=0;render()}}catch{api.toast('Invalid phrase backup')}};
+ }
+ function render(){host.replaceChildren();if(mode==='phrases'){myPhrases(host);return}if(broken){note(host,'Saved creations could not be read. Export the raw backup or reset below.');backup(host);quick(host);return}if(mode==='world')world(host);else if(mode==='life')life(host);else stories(host);backup(host)}
  return {show(next){mode=next;editing=false;draft=null;render()},refresh:render};
 }
 root.ItsMeWorld=Object.freeze({mount,validate,empty,scenes:SCENES});

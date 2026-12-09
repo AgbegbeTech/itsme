@@ -166,16 +166,39 @@ function addWorldWords(words){
  if(!Array.isArray(words)||words.some(w=>typeof w!=='string'||!w.trim())||phrase.length+words.length>100)return toast('Message is full or invalid.');
  const items=words.map(resolveWorldWord);phrase.push(...items);renderPhrase();if(prefs.speakTap)speak(items.map(d=>d.word).join(' '));
 }
+
+function addPersonalPhrase(s){
+ if(phrase.length>=100)return toast('Message is full.');
+ const d=resolveWorldWord(s.text);
+ phrase.push({...d,word:s.text,...(s.photo?{photo:s.photo}:{}),...(s.attribution?{attribution:s.attribution}:{})});
+ renderPhrase(); // Full personal phrases wait for explicit Speak.
+}
+function editPersonalPhrase(current,onSave){
+ const p=show('Personalize a phrase');
+ p.append(el('p','hubintro','Keep the expression exactly as it is meaningful to you. Pick a picture or leave it as text.'));
+ const text=field(p,'My exact phrase','text',current?.text||'');text.maxLength=100;
+ const cue=field(p,'Picture search words (optional)','text',current?.cue||'');cue.maxLength=100;
+ let photo=current?.photo||'',attribution=current?.attribution||null;
+ const preview=el('div','symbol-preview');p.append(preview);
+ function draw(){preview.replaceChildren();if(photo){const im=el('img');im.src=photo;im.alt='Selected picture';preview.append(im);if(attribution)preview.append(el('small','',attribution.author+' · '+attribution.license))}preview.append(el('strong','',text.value||'My phrase'))}
+ text.addEventListener('input',draw);draw();
+ const picker=el('details','world-panel');picker.append(el('summary','','Choose a picture from the visual library'));p.append(picker);
+ unifiedPicturePicker(picker,cue,(image,source)=>{photo=image;attribution=source;draw()});
+ action(p,'Remove selected picture',()=>{photo='';attribution=null;draw()});
+ action(p,'Save phrase in this position',()=>{if(!text.value.trim())return toast('Enter your phrase first.');if(onSave({text:text.value.trim(),cue:cue.value.trim(),photo,attribution}))dialog.close()},true);
+ if(current)action(p,'Clear this position',()=>{if(confirm('Clear this phrase? Other positions will stay unchanged.')&&onSave(null))dialog.close()});
+}
+
 function setExperience(next){
- if(!['classic','world','life','stories'].includes(next))return;
+ if(!['classic','world','life','stories','phrases'].includes(next))return;
  if(next!=='classic'&&!worldController){toast('Creative modes unavailable. Classic Board is ready.');return}
  if(editing&&next!=='classic'){editing=false;renderGrid()}
- stopScan();experience=next;$('classic-area').hidden=next!=='classic';$('world-area').hidden=next==='classic';$('world-tools').hidden=next==='classic';
+ stopScan();experience=next;$('classic-area').hidden=next!=='classic';$('world-area').hidden=next==='classic';$('world-tools').hidden=next==='classic';$('worldAdd').hidden=next==='phrases';
  for(const b of $('mode-nav').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.mode===next));
  if(next!=='classic')worldController.show(next);else{renderNav();renderGrid()}
 }
 try{
- worldController=globalThis.ItsMeWorld?.mount($('world-content'),{resolve:resolveWorldWord,picture:symbol,add:addWorldWords,message:()=>phrase.map(d=>d.word),speak,toast});
+ worldController=globalThis.ItsMeWorld?.mount($('world-content'),{resolve:resolveWorldWord,picture:symbol,add:addWorldWords,message:()=>phrase.map(d=>d.word),speak,toast,addPhrase:addPersonalPhrase,editPhrase:editPersonalPhrase,safePhoto,sourceForBackup});
 }catch{worldController=null}
 for(const b of $('mode-nav').querySelectorAll('button')){b.onclick=()=>setExperience(b.dataset.mode);if(!worldController&&b.dataset.mode!=='classic')b.disabled=true}
 $('worldAdd').onclick=addPersonalWord;

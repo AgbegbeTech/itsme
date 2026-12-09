@@ -98,3 +98,9 @@ Classic Board stays available with unchanged board layout and existing preferenc
 ## v3.2 unified visual catalog and update lifecycle
 
 6,471 indexed public visual records (3,436 Mulberry, 12 curated photo records, 20 AnchorAAC, 3,003 Sensory variants); optional ARASAAC English catalog adds records when available. Counts are records/variants, not unique concepts or downloaded images. Noncommercial artwork defaults off. Automatic update checks on foreground, reconnect and while running; reload deferred until Classic Board is idle, no phrase, editor, scanning or speech. Existing local data stays untouched. See [third-party notices](THIRD_PARTY_NOTICES.md), [public notices](https://itsme.parkr.design/open-source/) and [visual library](https://itsme.parkr.design/visual-library/). School licensing review remains required.
+
+## v3.3 Family Edition — My Phrases (development)
+
+A dedicated phrase-based communication mode with 24 fixed positions, six per page, and 12 editable starter expressions. Full personal phrases are added exactly as written to the shared composer and wait for explicit Speak. Refusal, consent, help and other core vocabulary remain available. No automatic rearrangement, developmental stage assignment, speech recording, or AI inference. Picture selection reuses the unified v3.2 catalog and preserves source attribution; selected pictures and phrases are saved locally and can be exported or restored separately. Noncommercial artwork remains opt-in. The catalog itself has not been expanded in this release. Browser storage quotas and device voices vary; test on actual devices and retain existing AAC access.
+
+Run `node tests/family-phrases.mjs` for fixed positions, persistence, attribution, invalid input, and embedded Worker parity. Run the existing regression suite and test PWA installation, offline speech, scanning, touch, keyboard, and recovery with AAC users before publishing. This branch is not a production deployment.

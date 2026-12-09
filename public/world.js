@@ -110,10 +110,10 @@ function mount(host,api){
    const pages=el('div','world-tabs');
    for(let i=0;i<SLOT_COUNT/PAGE;i++){const b=button(pages,'Page '+(i+1),()=>{phrasePage=i;render()});b.setAttribute('aria-pressed',String(phrasePage===i))}
    p.append(pages);
-   const grid=el('div','world-list');grid.setAttribute('aria-label','Fixed personal phrase positions');
+   const grid=el('div','world-list phrase-grid');grid.setAttribute('aria-label','Fixed personal phrase positions');
    for(let i=phrasePage*PAGE;i<(phrasePage+1)*PAGE;i++){
     const s=phraseData.slots[i];
-    if(!s){const b=button(grid,'Empty phrase '+(i+1),()=>{},'world-card');b.disabled=true;continue}
+    if(!s){const b=button(grid,'—',()=>{},'world-card phrase-empty');b.setAttribute('aria-label','Empty phrase '+(i+1));b.disabled=true;continue}
     const b=button(grid,'',()=>api.addPhrase(s),'world-card');
     const d=api.resolve(s.cue||s.text);api.picture(b,s.photo?{...d,photo:s.photo}:d);
     b.append(el('span','',s.text));b.setAttribute('aria-label',s.text);

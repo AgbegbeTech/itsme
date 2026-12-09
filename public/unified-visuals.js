@@ -16,7 +16,7 @@ function score(q,label,aliases=[]){const a=norm(label);if(a===q)return 0;if(alia
 function search(q,options={}){q=norm(q);if(!q)return [];const results=[];
  const include=(item,n)=>{if(n<99&&(!options.style||options.style==='all'||options.style===item.style))results.push({...item,rank:n})};
  const mul=root.ItsMeSymbols,visual=root.ItsMeVisuals;
- for(const x of mul?.search(q,24)||[])include({provider:'mulberry',id:x.id,label:x.label,style:'pictogram',styleLabel:'Mulberry',local:x.local,url:mul.url(x.id),attribution:mul.source(x.id)},score(q,x.label));
+ for(const x of mul?.search(q,24)||[])include({provider:'mulberry',id:x.id,label:x.label,style:'pictogram',styleLabel:'Mulberry',local:x.local,url:mul.url(x.id),attribution:mul.source(x.id)},Math.min(4,score(q,x.label)));
  for(const x of visual?.search(q)||[])include({provider:'commons',id:x.id,label:x.label,style:'photo',styleLabel:'Photograph',local:false,url:'/visual-photo/'+x.id,attribution:visual.source(x.id)},score(q,x.label,x.words));
  for(const x of options.personal||[]){const a=visual?.importSource(x.attribution);if(a&&typeof x.image==='string')include({provider:'local-import',id:x.id,label:x.label,style:'personal',styleLabel:'My pictures',local:true,url:x.image,attribution:a},score(q,x.label))}
  for(const x of catalog.anchors)include({provider:'anchor',id:x[0],label:x[1],style:'pictogram',styleLabel:'AnchorAAC',local:false,url:'/visual-extra/anchor/'+x[0],attribution:source('anchor',x[0])},score(q,x[1],x[3]));

@@ -18,3 +18,5 @@ jobs:
       - run: node tests/world.mjs
 
       - run: node tests/visual-library.mjs
+
+      - run: node tests/unified-visuals.mjs

@@ -9,3 +9,14 @@ jobs:
         with:
           node-version: '22'
       - run: node tests/smoke.mjs
+
+      - run: node tests/sovereign.mjs
+      - run: node tests/release-v2.mjs
+
+      - run: node tests/symbols.mjs
+
+      - run: node tests/world.mjs
+
+      - run: node tests/visual-library.mjs
+
+      - run: node tests/unified-visuals.mjs

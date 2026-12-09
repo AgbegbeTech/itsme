@@ -78,3 +78,23 @@ Source code: GNU Affero General Public License v3.0 only (AGPL-3.0-only). See [L
 It's Me is operated with a noncommercial public-benefit mission: no paid AAC, ads, data sales, research participation fees or mandatory AI. We do not claim registered nonprofit or tax-exempt status. AGPL-3.0-only remains the code license and permits commercial use by downstream licensees.
 
 The [Language Research Lab](https://itsme.parkr.design/research) explores synthetic phrase-level communication, repetition, rhythm, color and context, with a transparent rule baseline and optional browser-provided AI ranking. It is a prototype, not clinical evidence, therapy, diagnosis, GLP classification or participant enrollment. No participant data, recordings, consent records or training data are collected. Real-data collection is disabled pending independent ethics/protocol review and applicable legal/privacy review. See [research safeguards](https://itsme.parkr.design/research-policy) and [RESEARCH_PROTOCOL.md](RESEARCH_PROTOCOL.md). We welcome co-design, code, and synthetic-example contributions; never publish real communication or clinical records in issues.
+
+## v2 Sovereign release candidate
+
+New /about/ mission page, local fictional acoustic comparison, expiring permission slips, blocked-transfer exercise, local hash-chained event trail, JSON export and deletion of lab data. No microphones, cameras, real participant data, paid models, or network inference are enabled. The trail covers only this lab; it is not an independently witnessed security ledger. Basic AAC is unchanged. Run `node tests/sovereign.mjs` and `node tests/release-v2.mjs` alongside the original smoke checks. This candidate is not a clinically validated release.
+
+## v2.1 Visual Communication candidate
+
+3,436 Mulberry SVG filenames indexed locally; 12 bundled starter word mappings. Settings → Enable visual starter pack switches matching uncustomized tiles without moving words. Add Word → Picture symbols → choose a picture; additional previews require an explicit button. Save tile stores rasterized pictures and attribution with the local board. Emoji/text and photo/drawing remain fallbacks. Browser storage limits apply. No other libraries integrated yet. Artwork © Steve Lee, CC BY-SA 4.0; see /symbol-credits/. Run `node tools/preview.mjs` (Node 22+) and `node tests/symbols.mjs`. No paid services or DARIA required.
+
+## v3 My World release candidate
+
+Classic Board stays available with unchanged board layout and existing preferences. The opt-in starter pack now contains 36 bundled Mulberry pictures. My World offers three interactive illustrated object scenes and a list alternative; My Life supports local personal photos and editable hotspots; My Stories saves shared-composer lines, typed lines, reordering and explicit speech. All modes use the existing composer and voice. Creations have a separate validated local JSON backup, restore and deletion. No network/sensor or AI calls in the creative modes. Device storage and physical access testing remain limitations. Run `node tests/world.mjs` alongside existing tests.
+
+## v3.1 Visual library
+
+12 curated Wikimedia Commons photograph records with per-file license and author. On-demand same-origin photo previews use a fixed allowlist of source filenames, bounded raster responses and Wikimedia-only redirects. Add words → Real photographs & my pictures. Settings → Import picture collection accepts up to 100 licensed JPEG/PNG/WebP images per batch (1,000 total), local IndexedDB, filename search, backup/restore/delete. Separate copies on saved AAC tiles retain attribution. External resource directory links to PiCom Realistic, Global Symbols, ARASAAC, OpenSymbols, Sclera, Openverse, OpenAAC and additional collections. External directories are not integrated catalogs; API credentials and redistribution rights remain necessary. Run `node tests/visual-library.mjs`.
+
+## v3.2 unified visual catalog and update lifecycle
+
+6,471 indexed public visual records (3,436 Mulberry, 12 curated photo records, 20 AnchorAAC, 3,003 Sensory variants); optional ARASAAC English catalog adds records when available. Counts are records/variants, not unique concepts or downloaded images. Noncommercial artwork defaults off. Automatic update checks on foreground, reconnect and while running; reload deferred until Classic Board is idle, no phrase, editor, scanning or speech. Existing local data stays untouched. See [third-party notices](THIRD_PARTY_NOTICES.md), [public notices](https://itsme.parkr.design/open-source/) and [visual library](https://itsme.parkr.design/visual-library/). School licensing review remains required.

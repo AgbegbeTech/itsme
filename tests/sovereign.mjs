@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {SCOPE,TTL,permit,compare,append,verify} from '../public/sovereign.mjs';
+const grant={scope:SCOPE,expires:1000+TTL};
+assert.equal(permit(null,'local-compare',1000),false);
+assert.equal(permit(grant,'local-compare',1000),true);
+assert.equal(permit(grant,'external-transfer',1000),false);
+assert.equal(permit(grant,'local-compare',1000+TTL),false);
+assert.equal(permit({...grant,revoked:true},'local-compare',1000),false);
+assert.equal(compare(1)[0].sample,1);assert.equal(compare(1)[0].distance,0);
+assert.throws(()=>compare(3));
+const a=await append([],{operation:'PERMISSION',outcome:'AUTHORIZED'});
+const b=await append([a],{operation:'LOCAL_COMPARE',outcome:'COMPLETED'});
+assert(await verify([a,b]));assert.equal(await verify([b]),false);
+assert.equal(await verify([{...a,outcome:'BLOCKED'},b]),false);
+assert.equal(await verify([b,a]),false);
+console.log('PASS: scoped permission, expiry, synthetic acoustic comparison, hash-chain tamper and sequence checks');

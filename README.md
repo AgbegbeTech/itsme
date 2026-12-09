@@ -82,3 +82,7 @@ The [Language Research Lab](https://itsme.parkr.design/research) explores synthe
 ## v2 Sovereign release candidate
 
 New /about/ mission page, local fictional acoustic comparison, expiring permission slips, blocked-transfer exercise, local hash-chained event trail, JSON export and deletion of lab data. No microphones, cameras, real participant data, paid models, or network inference are enabled. The trail covers only this lab; it is not an independently witnessed security ledger. Basic AAC is unchanged. Run `node tests/sovereign.mjs` and `node tests/release-v2.mjs` alongside the original smoke checks. This candidate is not a clinically validated release.
+
+## v2.1 Visual Communication candidate
+
+3,436 Mulberry SVG filenames indexed locally; 12 bundled starter word mappings. Settings → Enable visual starter pack switches matching uncustomized tiles without moving words. Add Word → Picture symbols → choose a picture; additional previews require an explicit button. Save tile stores rasterized pictures and attribution with the local board. Emoji/text and photo/drawing remain fallbacks. Browser storage limits apply. No other libraries integrated yet. Artwork © Steve Lee, CC BY-SA 4.0; see /symbol-credits/. Run `node tools/preview.mjs` (Node 22+) and `node tests/symbols.mjs`. No paid services or DARIA required.

@@ -12,3 +12,5 @@ jobs:
 
       - run: node tests/sovereign.mjs
       - run: node tests/release-v2.mjs
+
+      - run: node tests/symbols.mjs

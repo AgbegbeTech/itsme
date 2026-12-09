@@ -16,3 +16,5 @@ jobs:
       - run: node tests/symbols.mjs
 
       - run: node tests/world.mjs
+
+      - run: node tests/visual-library.mjs

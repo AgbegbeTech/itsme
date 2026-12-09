@@ -15,7 +15,7 @@ for(const id of ['theme','voiceStudio','addWord','topics','findWords','agentOpen
 for(const fn of ['suggestSymbol','drawingEditor','voiceStudio','applyTheme','wordFinder','agentGate','agentHub','agentIntent']) assert(app.includes('function '+fn+'('));
 const manifest=JSON.parse(read('public/manifest.webmanifest'));
 assert.equal(manifest.display,'standalone');
-assert(sw.includes('/app.js?v=20') && html.includes('/app.js?v=20'));
+assert(sw.includes('/app.js?v=21') && html.includes('/app.js?v=21'));
 for(const icon of manifest.icons){const p=fs.readFileSync(new URL('../public'+icon.src,import.meta.url)); assert.equal(p.subarray(1,4).toString(),'PNG');}
 console.log('PASS: syntax, vocabulary, PWA manifest, icon and interface source checks.');
 

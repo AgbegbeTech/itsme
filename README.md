@@ -86,3 +86,7 @@ New /about/ mission page, local fictional acoustic comparison, expiring permissi
 ## v2.1 Visual Communication candidate
 
 3,436 Mulberry SVG filenames indexed locally; 12 bundled starter word mappings. Settings → Enable visual starter pack switches matching uncustomized tiles without moving words. Add Word → Picture symbols → choose a picture; additional previews require an explicit button. Save tile stores rasterized pictures and attribution with the local board. Emoji/text and photo/drawing remain fallbacks. Browser storage limits apply. No other libraries integrated yet. Artwork © Steve Lee, CC BY-SA 4.0; see /symbol-credits/. Run `node tools/preview.mjs` (Node 22+) and `node tests/symbols.mjs`. No paid services or DARIA required.
+
+## v3 My World release candidate
+
+Classic Board stays available with unchanged board layout and existing preferences. The opt-in starter pack now contains 36 bundled Mulberry pictures. My World offers three interactive illustrated object scenes and a list alternative; My Life supports local personal photos and editable hotspots; My Stories saves shared-composer lines, typed lines, reordering and explicit speech. All modes use the existing composer and voice. Creations have a separate validated local JSON backup, restore and deletion. No network/sensor or AI calls in the creative modes. Device storage and physical access testing remain limitations. Run `node tests/world.mjs` alongside existing tests.

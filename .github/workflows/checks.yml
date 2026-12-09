@@ -14,3 +14,5 @@ jobs:
       - run: node tests/release-v2.mjs
 
       - run: node tests/symbols.mjs
+
+      - run: node tests/world.mjs

@@ -115,7 +115,7 @@ function mount(host,api){
     const s=phraseData.slots[i];
     if(!s){const b=button(grid,'—',()=>{},'world-card phrase-empty');b.setAttribute('aria-label','Empty phrase '+(i+1));b.disabled=true;continue}
     const b=button(grid,'',()=>api.addPhrase(s),'world-card');
-    const d=api.resolve(s.cue||s.text);api.picture(b,s.photo?{...d,photo:s.photo}:d);
+    const d=api.resolve(s.cue||s.text);api.picture(b,{...d,word:s.text,photo:s.photo||''});
     b.append(el('span','',s.text));b.setAttribute('aria-label',s.text);
    }
    p.append(grid);quick(p);note(p,'Choose a phrase to add it to your message. Tap Speak when ready. Your words stay in their chosen places.');

@@ -112,3 +112,9 @@ The installed app serves its cached communication shell first. New releases are 
 Settings → Offline access & updates enables a resumable Mulberry pack (3,436 catalog pictures). Images download in bounded batches on recognized Wi-Fi/Ethernet, or with explicit session permission if the browser cannot identify the network. Downloaded images are available in the unified picture picker offline; pauses retain existing downloads. Other source collections are not bulk downloaded by this release. Saved personal images and phrase data are retained locally. Offline speech depends on installed device voices. Browser storage can be cleared or evicted; export backups.
 
 Run `node tests/offline-family.mjs` and the existing regression tests. Verify on real iPhone/iPad and Android hardware over Wi-Fi, airplane mode, interrupted downloads, and a staged release before production deployment.
+
+## Family Edition v25 — adaptive picture switching
+
+Pictures can be selected for any typed word, phrase or gesture via Pictures in the shared composer or Settings. Search cues suggest related terms locally without changing the expression. Choices remain fixed until explicitly saved or restored, and are used across boards and the composer; individually personalized tile and phrase photos take priority. The new Gestures & body language topic has 22 fixed entries; gesture meanings are selected by the communicator, never inferred from a camera. Source attribution is retained and selected images are available offline. A separate local backup protects up to 64 active adaptive image preferences (subject to browser quota). Original boards and speech settings remain unchanged.
+
+No camera, gesture recognition, AI-generated imagery, or automatic meaning inference is introduced. Additional picture packs and physical device testing remain separate release work.

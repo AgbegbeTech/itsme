@@ -61,6 +61,34 @@ function adaptiveQueries(word){
 function refreshAdaptive(){
  renderGrid();renderPhrase();if(experience!=='classic')worldController?.refresh();
 }
+
+const familyArtwork=[["train","Train",["train","choo choo"],"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAA9ElEQVR42u2aSQ7CMAxFG4tbcDrEuRCnQ+IKSCzYsqhaT00zPK+bHz8njl0l5ft5Lz2bLJ0bAAAAAAAAAHRtF+uA6/2p+ez1uNUBKPpeSOl6ZYxpcsARfvcoVmDsU+gg+99sptSX1ry3Zo605r2VgSQGAAAAgrZ66utLwX43WqGfibS0WwCnu67BGDcHmgr/hj+cQgAAAAAAAAAAAADmLpx2Os2G/iPTw0T2W1BT4jNFVimumXbB4WBI0ZyjDiija1qELE0qMQA1AJRHsqkaZGlOs4V2I+EoximakjKfu5WIaxbHw1f3ne4RmoWXuwAAAMCp9gOyjWnZ00Yx1wAAAABJRU5ErkJggg=="],["pause","Pause",["pause","take a break","too much"],"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAAkUlEQVR42u3a0QmAIBQF0Iy2aLpormi6oBWCPlog4RlCWOd+hr7HUYzA0nnsXcvpu8YDAAAAAADQdIbSCeO83j7flumVUin+LZTr96B3xVK/OQORNQsOq1jKWwgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIJvgpWdkWMVSX9iBVPrTX8M39Q4xAAAAAABA9VzwlCnzCrYeWgAAAABJRU5ErkJggg=="],["headphones","Headphones",["headphones","too loud"],"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAABCUlEQVR42u2aSQ7CMAxF26i34HSIcyFOh8QVkFiwYFmSJvZ30+F5W9X2czwkTcfP+zXsWdKwcwEAAAAA6CtThNLL7ZF79LxftbZG4SAr+B1HogFocl2L4QUwu67CsANIXPdjpI14b9ZpWYEaS3/DaX5RCVB2otK8RIkFQNvgJdqmjj3k96KznJIzYP5Gbq6WNoAg7/0M59iNhobfuQhp5cLtMIkjhq5waKaNhN+smSPlxgHmKRiXPzn95TIghXYHEN1VW/Vnt9OLiuTFYLN40BSqWUdtLpkt0oUAAAAAAAAAAAAAAAAAgIMB1Jx3V/g6fYoz8cIl3wo3A06LI38tAgAAAAAAAEBH+QLbYoQW87G/dwAAAABJRU5ErkJggg=="],["water","Water",["water","drink","thirsty"],"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAA+0lEQVR42u2awQ3DMAwDI63R6YrMVXS6Al2hQB595F9YMmnHFT0ApRNpwwlsx+e9rbx8W3wJQAACEMCfA9z258IAZ/dUBkWoLTw8E+RA894lmeBjuucxKELBMcNNkAPxAWNN8MHdwxkUoexQUSbIgY5xQkzwWd2jGMpHqH+EnQo+t/t+ncIRwt4I0mpVHWB8muQ0/SLdp5XrRYj9py2qX8wB9vgTVXSdFoAABCAAARQCeD3uA3oKVakXIbYJUf2Sm5hnQkK56jHKMCGn6YPrwdV8SlWgjk+sDVEw1LvRxOcyxEDDPnxtxADuH2O83P2BAT++TE+PBSCAtdcX8lRZLrODvfIAAAAASUVORK5CYII="],["book","Book",["book","read","story"],"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAAkklEQVR42u3aXQpAQBgFUCO7sDpZl6xO2YLy4J2Mv0kN576qO52ZPqkR5mksck5ZZB4AAAAAAAAAgD8Dqvjjuu2vNg5d82Zh2PucvrFSfNXkhZ+egYe7tW1IXugtBAAAAAAAAAAAAAAAAAAAAAAAAAAAAACwSvxa6kxWDckLv3MCIf7PXMa3lIYYAAAAAAAA4DgLsQkp895fL3AAAAAASUVORK5CYII="],["ball","Ball",["ball","bounce"],"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAABbklEQVR42u1a2w2DMAwEiy2YrmKuiukqdYVK/ehHJVQVCH4ciUmcTxrsO9tHakz/fj27Ky/qLr6CQBAIAkGgQgLjNI/TzLloXz3qIPsF97jfjNuyEviL6wJLer0AgXVJfNEkSmVvg5oG5US//LqGq5aHJgObzjjoOZulqSAgeunavEuaCrKjV/hG2ZER2LMrKp5DMUg5ECRmJ52GOU5iXfg5SUBmIH/4+X7JLXqmdypVP6gqIs/h52Couh/wEP5DJA13ZHYFQ3Rcbwb8CCCNJ95KBAHjGqQdE6oZl5qqVgOD+iRGnQNGUyFitwSA6jxV4g2XEKQltz8Mqs6AHxkkkNSuAQ9JSGMwZcCuY/txTsYAlA0/NwOlOHD8WkVsqSLI30ECBiN/+GUZSA8jpAzT4edbI2BU+F5RdjQagEzmEndJM6kfdOvmxB161k1AkXHEAJ/Ut/2txB6Ni32twnywohqgHATirUQQCAJBoB0CH0a28nSDB+QNAAAAAElFTkSuQmCC"],["swing","Swing",["swing","playground"],"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAA7UlEQVR42u2aQQ7CQAhFO2Ru4emM5zKezsQrmLhw56LaBGGATvpYNinlMf/DLNpez8cyc8gyeQAAAAAA1Ea3vXa63CKquV/PhzuB9u8mDuq9+Rww8VwSWunnc9ZbzyMyICEAygDMMjWMTv2wRkIA1ACMNYAnp9gcnBDKL+IBADIAQleYc50hIQDCAdIMYLMBEgIAgD052ODjHlFB5tVVasv1o0p5s50ZxGOAUVL5zqO3AWMUgCSAnxtg1FrwJBfncPAzKDNs1dOD+ocHDg5Qcoez3eqQEADjAXZiAKUNkFB1NH67BAAAAAAAYOZ4A4ZTZTH0usLcAAAAAElFTkSuQmCC"],["bus","Bus",["bus","school bus"],"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAA2UlEQVR42u3aTQqDMBCGYRO8hacTzyWeTvAKggu34qD5G2FM3izbMs1jx/Gr6I596/68fPfzBQAAAAAAAAAAULD6pzeGabG213Ue5YtOplGDW39hVHcOGD/8codMIbNTKHj6y59V92NcyAAAAAAAAAAA36/7Hxr7cfqWpmghAAAAAAAAwBIgeM/DVI6oMcxZTnWxt9fzMBm9p1K2gSkU2UupLadVlusAgM8BkeMldQpplW2jhYKHIS+AqJT15V9WEp/Ky7rUxy6vg1kx+WWXdTw3CgAAAABNA06Zl1ahOwmUBQAAAABJRU5ErkJggg=="]];
+function familyArtSource(id){
+ if(!familyArtwork.some(x=>x[0]===id))return null;
+ return {provider:'local-import',name:familyArtwork.find(x=>x[0]===id)[1],author:"It's Me",license:'CC BY 4.0',sourceURL:'https://github.com/AgbegbeTech/itsme',licenseUrl:'https://creativecommons.org/licenses/by/4.0/'};
+}
+function familyMatches(value){
+ const key=value.normalize('NFC').trim().toLowerCase().replace(/\s+/g,' ');
+ return familyArtwork.filter(row=>row[2].includes(key));
+}
+function familyPicturePicker(parent,getQuery,onSelect){
+ const box=el('details','world-panel'),results=el('div','world-tabs'),status=el('p');
+ box.append(el('summary','','Offline pictures'),el('p','','Suggestions are optional. Choose a picture or keep your current one.'));
+ status.setAttribute('role','status');results.setAttribute('aria-label','Offline picture choices');
+ const paint=(rows,asked)=>{
+  results.replaceChildren();
+  status.textContent=asked?(rows.length?'Possible pictures. You decide.':'No matching pictures. You can browse all instead.'):'';
+  for(const [id,label,,image] of rows){
+   const b=action(results,label,()=>{onSelect(image,familyArtSource(id));status.textContent=label+' selected for preview.'});
+   const img=el('img');img.src=image;img.alt='';img.width=40;img.height=40;
+   b.prepend(img);b.style.minHeight='52px';
+  }
+ };
+ action(box,'Suggest pictures for my words',()=>paint(familyMatches(getQuery()),true));
+ action(box,'Browse all offline pictures',()=>paint(familyArtwork,false));
+ box.append(status,results);parent.append(box);
+}
+
 function adaptivePictureEditor(word){
  const p=show('Picture choices');
  const target=word.trim();
@@ -71,6 +99,7 @@ function adaptivePictureEditor(word){
  draw();
  const q=field(p,'Search the library (does not change your word)','search',target);q.maxLength=150;
  const suggestions=el('div','world-tabs');for(const s of adaptiveQueries(target))action(suggestions,s,()=>{q.value=s;q.dispatchEvent(new Event('input'))});p.append(suggestions);
+ familyPicturePicker(p,()=>target,(src,source)=>{image=src;attribution=source;draw()});
  unifiedPicturePicker(p,q,(src,source)=>{image=src;attribution=source;draw()});
  const file=field(p,'Or choose a personal photograph','file','');file.accept='image/jpeg,image/png,image/webp';
  let pending=false;
@@ -323,9 +352,10 @@ function editPersonalPhrase(current,onSave){
  function draw(){preview.replaceChildren();if(photo){const im=el('img');im.src=photo;im.alt='Selected picture';preview.append(im);if(attribution){preview.append(el('small','',attribution.author+' · '+attribution.license));for(const [label,url] of [['Picture source',attribution.sourceURL],['License',attribution.licenseURL]]){if(typeof url==='string'&&/^https?:\/\//i.test(url)){const a=el('a','',label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';preview.append(a)}}}}preview.append(el('strong','',text.value||'My phrase'))}
  text.addEventListener('input',draw);draw();
  const picker=el('details','world-panel');picker.append(el('summary','','Choose a picture from the visual library'));p.append(picker);
+ familyPicturePicker(p,()=>cue.value.trim()?cue.value:text.value,(image,source)=>{photo=image;attribution=source;draw()});
  unifiedPicturePicker(picker,cue,(image,source)=>{photo=image;attribution=source;draw()});
  action(p,'Remove selected picture',()=>{photo='';attribution=null;draw()});
- action(p,'Save phrase in this position',()=>{if(!text.value.trim())return toast('Enter your phrase first.');if(onSave({text:text.value.trim(),cue:cue.value.trim(),photo,attribution}))dialog.close()},true);
+ action(p,'Save phrase in this position',()=>{if(!text.value.trim())return toast('Enter your phrase first.');if(onSave({text:text.value,cue:cue.value.trim(),photo,attribution}))dialog.close()},true);
  if(current)action(p,'Clear this position',()=>{if(confirm('Clear this phrase? Other positions will stay unchanged.')&&onSave(null))dialog.close()});
 }
 

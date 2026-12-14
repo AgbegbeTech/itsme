@@ -1,22 +1,37 @@
 name: Source checks
 on: [push, pull_request]
+permissions:
+  contents: read
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node tests/smoke.mjs
-
-      - run: node tests/sovereign.mjs
-      - run: node tests/release-v2.mjs
-
-      - run: node tests/symbols.mjs
-
-      - run: node tests/world.mjs
-
-      - run: node tests/visual-library.mjs
-
-      - run: node tests/unified-visuals.mjs
+      - name: Run all source suites
+        shell: bash
+        run: |
+          node --version
+          shopt -s nullglob
+          suites=(tests/*.mjs)
+          if (("${#suites[@]}" < 11)); then
+            printf 'Expected at least 11 suites, found %s\n' "${#suites[@]}" >&2
+            exit 1
+          fi
+          failures=()
+          for suite in "${suites[@]}"; do
+            printf '\n== %s ==\n' "$suite"
+            if ! node "$suite"; then
+              failures+=("$suite")
+            fi
+          done
+          if (("${#failures[@]}")); then
+            printf 'FAILED: %s\n' "${failures[@]}" >&2
+            exit 1
+          fi
+          printf '\nPASS: %s suites\n' "${#suites[@]}"

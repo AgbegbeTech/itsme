@@ -61,6 +61,58 @@ function adaptiveQueries(word){
 function refreshAdaptive(){
  renderGrid();renderPhrase();if(experience!=='classic')worldController?.refresh();
 }
+
+// Local model proposes search labels only. It cannot speak, select, or modify AAC data.
+function parseSearchIdeas(raw,query){
+ if(typeof raw!=='string'||raw.length>2048)throw Error('Invalid model output');
+ const items=JSON.parse(raw);if(!Array.isArray(items)||items.length>4)throw Error('Invalid model output');
+ const seen=new Set([adaptiveKey(query)]),out=[];
+ for(const value of items){
+  if(typeof value!=='string'||value.length>60||!value.trim()||!/^[\p{L}\p{M}\p{N}][\p{L}\p{M}\p{N} '\-]{0,59}$/u.test(value.trim()))throw Error('Invalid search label');
+  const label=value.trim(),key=adaptiveKey(label);if(!seen.has(key)){seen.add(key);out.push(label)}
+ }
+ return out;
+}
+async function localPictureIdeas(query,{runtime=globalThis.LanguageModel,signal}={}){
+ if(typeof query!=='string'||!query.trim()||query.length>150)throw Error('Choose a short search term.');
+ if(!runtime?.availability||!runtime?.create)throw Error('Local AI is not available on this browser.');
+ const config={expectedInputs:[{type:'text',languages:['en']}],expectedOutputs:[{type:'text',languages:['en']}]};
+ if(await runtime.availability(config)!=='available')throw Error('A ready local model is not installed. Ordinary picture search still works.');
+ if(signal?.aborted)throw Error('Cancelled');
+ let session;
+ try{
+  session=await runtime.create({...config,signal});
+  if(signal?.aborted)throw Error('Cancelled');
+  const raw=await session.prompt('Suggest up to four short, concrete English picture-library search labels for the user-selected expression below. These are optional search keywords, not interpretations of the person. Do not infer emotion, intent, diagnosis, or gesture meaning. Preserve negation when relevant. Never rewrite the expression. If unclear, return []. Return only a JSON array of strings. Expression: '+JSON.stringify(query),{signal});
+  if(signal?.aborted)throw Error('Cancelled');
+  return parseSearchIdeas(raw,query);
+ }finally{try{session?.destroy()}catch{}}
+}
+function attachLocalPictureIdeas(parent,input){
+ const area=el('details','world-panel');area.append(el('summary','','Optional local AI search ideas'));
+ area.append(el('p','resultcount','Choose a short search expression yourself. A ready on-device model may suggest other picture search terms. It never reads your message history or photos, changes your words, or chooses a picture for you. No cloud model or automatic model download.'));
+ const status=el('p','resultcount');status.setAttribute('role','status');area.append(status);
+ const choices=el('div','world-tabs');let active=null,revision=0;
+ function cancel(){revision++;active?.abort();active=null;choices.replaceChildren();run.disabled=false;status.textContent='Search ideas cleared.'}
+ const run=action(area,'Find picture ideas with local AI',async()=>{
+  if(active)return;
+  const term=input.value.trim();if(!term||term.length>150){status.textContent='Enter a search term first (up to 150 characters).';return}
+  const rev=++revision,controller=new AbortController();active=controller;run.disabled=true;choices.replaceChildren();status.textContent='Looking for optional search ideas…';
+  const timeout=setTimeout(()=>controller.abort(),12000);
+  const close=()=>controller.abort();dialog.addEventListener('close',close,{once:true});
+  try{
+   const results=await localPictureIdeas(term,{signal:controller.signal});
+   if(rev!==revision||controller.signal.aborted||!area.isConnected||!dialog.open||input.value.trim()!==term)return;
+   if(!results.length){status.textContent='No extra ideas. Keep using the normal picture search.';return}
+   status.textContent='Choose a search idea, or ignore them. Your expression has not changed.';
+   for(const label of results)action(choices,label,()=>{input.value=label;input.dispatchEvent(new Event('input'))});
+  }catch(e){if(rev===revision&&area.isConnected)status.textContent=controller.signal.aborted?'Local AI stopped. Normal search is still available.':(e?.message||'Local AI unavailable. Normal search still works.')}
+  finally{clearTimeout(timeout);dialog.removeEventListener('close',close);if(rev===revision){active=null;run.disabled=false}}
+ });
+ action(area,'Cancel / clear ideas',cancel);area.append(choices);parent.append(area);
+ input.addEventListener('input',cancel);
+}
+
 function adaptivePictureEditor(word){
  const p=show('Picture choices');
  const target=word.trim();
@@ -71,6 +123,7 @@ function adaptivePictureEditor(word){
  draw();
  const q=field(p,'Search the library (does not change your word)','search',target);q.maxLength=150;
  const suggestions=el('div','world-tabs');for(const s of adaptiveQueries(target))action(suggestions,s,()=>{q.value=s;q.dispatchEvent(new Event('input'))});p.append(suggestions);
+ attachLocalPictureIdeas(p,q);
  unifiedPicturePicker(p,q,(src,source)=>{image=src;attribution=source;draw()});
  const file=field(p,'Or choose a personal photograph','file','');file.accept='image/jpeg,image/png,image/webp';
  let pending=false;
@@ -323,6 +376,7 @@ function editPersonalPhrase(current,onSave){
  function draw(){preview.replaceChildren();if(photo){const im=el('img');im.src=photo;im.alt='Selected picture';preview.append(im);if(attribution){preview.append(el('small','',attribution.author+' · '+attribution.license));for(const [label,url] of [['Picture source',attribution.sourceURL],['License',attribution.licenseURL]]){if(typeof url==='string'&&/^https?:\/\//i.test(url)){const a=el('a','',label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';preview.append(a)}}}}preview.append(el('strong','',text.value||'My phrase'))}
  text.addEventListener('input',draw);draw();
  const picker=el('details','world-panel');picker.append(el('summary','','Choose a picture from the visual library'));p.append(picker);
+ attachLocalPictureIdeas(picker,cue);
  unifiedPicturePicker(picker,cue,(image,source)=>{photo=image;attribution=source;draw()});
  action(p,'Remove selected picture',()=>{photo='';attribution=null;draw()});
  action(p,'Save phrase in this position',()=>{if(!text.value.trim())return toast('Enter your phrase first.');if(onSave({text:text.value.trim(),cue:cue.value.trim(),photo,attribution}))dialog.close()},true);

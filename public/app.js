@@ -111,7 +111,7 @@ function offlineSettings(){
 function startOfflinePictures(){
  const changed=()=>{packSession=false;if(!mayDownload())packController?.abort();syncPictures()};
  window.addEventListener('offline',changed);window.addEventListener('online',changed);connection()?.addEventListener?.('change',changed);
- document.addEventListener('visibilitychange',()=>{if(document.hidden){packController?.abort()}else syncPictures()});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){packSession=false;packController?.abort()}else syncPictures()});
  setInterval(syncPictures,60000);syncPictures();
 }
 

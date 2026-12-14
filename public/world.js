@@ -95,7 +95,7 @@ function mount(host,api){
    if(photo&&!api.safePhoto(photo))throw Error('Invalid phrase picture');
    const attribution=photo?api.sourceForBackup(s.attribution):null;
    if(photo&&!attribution)throw Error('Invalid picture attribution');
-   return {text:s.text.trim(),cue:s.cue.trim(),photo,attribution};
+   return {text:s.text,cue:s.cue.trim(),photo,attribution};
   })};
  }
  let phraseData=freshPhrases(),phraseBroken=false,phrasePage=0;

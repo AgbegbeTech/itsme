@@ -28,11 +28,13 @@ function verifyWorld(source,check){
  find('Page 4').onclick();check(tiles().every(n=>n.disabled),'empty page stable');
  find('19. Add a phrase').onclick();check(editor.save({text:'A new script',cue:'',photo:'',attribution:null}),'save on page four');
  check(tiles()[0].attrs['aria-label']==='A new script'&&tiles()[1].disabled,'page four placement');
+ find('19. A new script').onclick();check(editor.save({text:'  Choo  choo!  ',cue:'',photo:'',attribution:null}),'save exact whitespace');
+ tiles()[0].onclick();check(added.at(-1).text==='  Choo  choo!  ','preserve exact whitespace');
  controller.show('world');check(walk(host).some(n=>n.textContent==='My World'),'existing world mode intact');
 }
 verifyWorld(read('world.js'),(v,m)=>assert.ok(v,m));
 for(const [route,path] of [['/','index.html'],['/app.js','app.js'],['/world.js','world.js'],['/world.css','world.css'],['/sw.js','sw.js']]){const response=await worker.fetch(new Request('https://itsme.parkr.design'+route));assert.equal(response.status,200);assert.equal(await response.text(),read(path))}
 assert(read('index.html').includes('data-mode="phrases"'));
-assert(read('sw.js').includes('itsme-family-v25'));
+assert(read('sw.js').includes('itsme-family-v26'));
 assert(read('app.js').includes('addPhrase:addPersonalPhrase'));
 console.log('PASS: fixed phrase positions, local persistence, picture attribution, invalid input, existing World mode, and Worker parity');

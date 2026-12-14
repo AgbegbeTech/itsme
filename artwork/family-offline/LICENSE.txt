@@ -1,0 +1,1 @@
+The eight original Family Offline pictograms embedded in public/app.js are attributed to It's Me and offered under Creative Commons Attribution 4.0 International: https://creativecommons.org/licenses/by/4.0/ . The code is licensed separately under the project LICENSE. No third-party artwork was added.

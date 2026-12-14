@@ -10,7 +10,7 @@ self.addEventListener('install',e=>e.waitUntil((async()=>{
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
  // Keep the prior release for any old pages that still request its versioned assets.
  await self.clients.claim();
- for(const key of await caches.keys())if(key.startsWith('itsme-family-')&&key!==CACHE&&key!==LEGACY)await caches.delete(key);
+ for(const key of await caches.keys())if(key.startsWith('itsme-family-')&&![CACHE,LEGACY,'itsme-family-v23','itsme-family-v22'].includes(key))await caches.delete(key);
 })()));
 self.addEventListener('message',e=>{
  if(e.data?.type!=='ACTIVATE_RELEASE')return;
@@ -35,6 +35,6 @@ self.addEventListener('fetch',e=>{
   e.respondWith((async()=>await (await caches.open(CACHE)).match(e.request)||await (await caches.open(PACK)).match(e.request)||fetch(e.request))());return;
  }
  if(ASSETS.includes(key)||/\?v=\d+$/.test(u.search)){
-  e.respondWith((async()=>await (await caches.open(CACHE)).match(e.request)||await (await caches.open(LEGACY)).match(e.request)||fetch(e.request))());
+  e.respondWith((async()=>await (await caches.open(CACHE)).match(e.request)||await (await caches.open(LEGACY)).match(e.request)||await (await caches.open('itsme-family-v23')).match(e.request)||await (await caches.open('itsme-family-v22')).match(e.request)||fetch(e.request))());
  }
 });

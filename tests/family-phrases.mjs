@@ -33,6 +33,6 @@ function verifyWorld(source,check){
 verifyWorld(read('world.js'),(v,m)=>assert.ok(v,m));
 for(const [route,path] of [['/','index.html'],['/app.js','app.js'],['/world.js','world.js'],['/world.css','world.css'],['/sw.js','sw.js']]){const response=await worker.fetch(new Request('https://itsme.parkr.design'+route));assert.equal(response.status,200);assert.equal(await response.text(),read(path))}
 assert(read('index.html').includes('data-mode="phrases"'));
-assert(read('sw.js').includes('itsme-family-v23'));
+assert(read('sw.js').includes('itsme-family-v24'));
 assert(read('app.js').includes('addPhrase:addPersonalPhrase'));
 console.log('PASS: fixed phrase positions, local persistence, picture attribution, invalid input, existing World mode, and Worker parity');
